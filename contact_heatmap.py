@@ -18,7 +18,7 @@ CATALYTIC = (
     list(range(90,95)) +
     [97] +
     list(range(102,109)) +
-    list(range(114,120)) +
+    list(range(114,121)) +
     list(range(162,165)) +
     [172] +
     list(range(180,185)) +
@@ -111,7 +111,7 @@ plt.xticks(
 
 plt.xlabel("Time (ns)")
 
-plt.ylabel("Catalytic residue")
+plt.ylabel("Catalytic pocket residues")
 
 cbar=plt.colorbar(im)
 
