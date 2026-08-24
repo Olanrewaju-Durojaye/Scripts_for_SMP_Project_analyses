@@ -125,7 +125,72 @@ Output:
     ContactHeatmap.png
 
 
-### 4. plot_bootstrap_mean.py
+### 4. contact_occupancy.py
+
+Quantifies residue-level contact occupancy between a macrocyclic peptide and
+the predefined SrtA substrate-recognition/active-site region throughout a
+molecular-dynamics trajectory.
+
+For each analyzed SrtA residue, the script calculates the minimum heavy-atom
+distance to the peptide at every sampled trajectory frame. A residue is
+considered to be in contact with the peptide when the minimum heavy-atom
+distance is less than or equal to 4.5 Å.
+
+Contact occupancy is calculated as:
+
+    Contact occupancy (%) =
+    (number of analyzed frames satisfying the 4.5 Å contact criterion /
+     total number of analyzed frames) × 100
+
+The analyzed SrtA substrate-recognition/active-site residue set comprises:
+
+90-94, 97, 102-108, 114-120, 162-164, 172, 180-184, 187-189,
+191-195, 197, and 199.
+
+His120 is included in the occupancy-analysis residue set because of its
+established catalytic role in SrtA.
+
+The script dynamically determines the trajectory stride to analyze
+approximately 400 frames, consistent with the temporal sampling used for
+the residue-level contact heat maps.
+
+The repository version is configured for the SrtA-SMP103 complex:
+
+    TOPOLOGY = "SMP103_solv_ions.gro"
+    TRAJECTORY = "SMP103.xtc"
+    PEPTIDE = "resid 207:219 and not name H*"
+
+For analysis of the other prioritized complexes, the topology, trajectory,
+and peptide residue selection should be modified accordingly:
+
+    SMP01: resid 207:218
+    SMP41: resid 207:219
+    SMP103: resid 207:219
+
+Run with:
+
+    python contact_occupancy.py
+
+Output:
+
+    contact_occupancy.csv
+
+The output CSV reports, for every analyzed SrtA residue:
+
+- number of sampled frames in contact with the peptide
+- total number of analyzed frames
+- contact occupancy (%)
+- mean minimum peptide-residue heavy-atom distance (Å)
+- minimum peptide-residue heavy-atom distance observed (Å)
+
+For the associated study, the analysis was performed independently for
+each of the three 2-μs molecular-dynamics replicas of SMP01, SMP41, and
+SMP103. Replica-specific contact occupancies were subsequently combined
+to calculate the mean ± standard deviation across the three independent
+replicas for each SrtA residue.
+
+
+### 5. plot_bootstrap_mean.py
 
 Post-processes replicated umbrella-sampling potential-of-mean-force (PMF)
 calculations and corresponding WHAM bootstrap results.
