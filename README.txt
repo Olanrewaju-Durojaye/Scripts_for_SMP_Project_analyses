@@ -3,7 +3,7 @@
 This repository contains Python scripts used for structural, molecular-dynamics,
 cross-predictor, and enhanced-sampling analyses associated with the computational
 engineering of de novo head-to-tail macrocyclic peptide binders targeting
-*Staphylococcus aureus* Sortase A (SrtA).
+Staphylococcus aureus Sortase A (SrtA).
 
 The scripts support analyses performed for the prioritized SrtA macrocyclic peptide
 complexes, including SMP01, SMP41, SMP103, and, where applicable, SMP104.
