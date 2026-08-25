@@ -99,8 +99,11 @@ throughout a molecular-dynamics trajectory.
 
 The analyzed SrtA residue set comprises:
 
-90-94, 97, 102-108, 114-119, 162-164, 172, 180-184, 187-189,
+90-94, 97, 102-108, 114-120, 162-164, 172, 180-184, 187-189,
 191-195, 197, and 199.
+
+His120 is included in the occupancy-analysis residue set because of its
+established catalytic role in SrtA.
 
 The script dynamically determines the trajectory stride to generate approximately
 400 temporal samples for visualization.
@@ -283,20 +286,11 @@ PMF values are reported in kcal mol^-1 and the reaction coordinate in nm.
 These scripts are provided to support reproducibility of the computational analyses
 reported in the associated SrtA macrocyclic peptide engineering study.
 
-Small molecular-dynamics input files, including starting coordinates, molecular
-topologies, and GROMACS run-parameter files, are available separately in the
-associated molecular-dynamics input repository.
-
-Large molecular-dynamics trajectory and simulation-output files are deposited
-separately in Zenodo.
 
 ## Citation
 
-If using these scripts, please cite the associated manuscript and repository.
+If using these scripts, please cite the associated manuscript.
 
 Manuscript citation:
 (To be updated following publication)
-
-Zenodo dataset:
-(DOI to be added)
 
