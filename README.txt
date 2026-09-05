@@ -1,9 +1,9 @@
 # Scripts for SMP Project Analyses
 
-This repository contains Python scripts used for structural, molecular-dynamics,
-cross-predictor, and enhanced-sampling analyses associated with the computational
-engineering of de novo head-to-tail macrocyclic peptide binders targeting
-Staphylococcus aureus Sortase A (SrtA).
+This repository contains Python and Bash scripts used for structural,
+molecular-dynamics, cross-predictor, and enhanced-sampling analyses associated
+with the computational engineering of de novo head-to-tail macrocyclic peptide
+binders targeting Staphylococcus aureus Sortase A (SrtA).
 
 The scripts support analyses performed for the prioritized SrtA macrocyclic peptide
 complexes, including SMP01, SMP41, SMP103, and, where applicable, SMP104.
@@ -206,8 +206,8 @@ The script:
 4. propagates bootstrap uncertainty across replicas;
 5. generates a publication-quality PMF figure;
 6. writes a Grace-compatible XVG file; and
-7. reports the maximum PMF barrier and its associated bootstrap uncertainty.
-
+7. reports the maximum mean-PMF free-energy rise and its associated
+   bootstrap uncertainty.
 Expected directory structure:
 
     .
@@ -272,11 +272,108 @@ region.
 Trajectory time is reported in nanoseconds.
 
 
+### 6. block_convergence.sh
+
+Performs accumulated-sampling convergence analysis of umbrella-sampling
+potential-of-mean-force (PMF) calculations.
+
+The script reconstructs the PMF using progressively increasing amounts of
+production sampling from every successfully completed umbrella window:
+
+    2 ns
+    4 ns
+    6 ns
+    8 ns
+    10 ns
+
+This analysis allows assessment of how the reconstructed PMF evolves as
+additional sampling is accumulated within each umbrella window.
+
+The script automatically extracts the replica-specific WHAM reference
+position (-zprof0) from the final CHAPERONg-generated PMF file:
+
+    Data_Analysis_PMF/PMF_profile_XminYminAdjusted.xvg
+
+This ensures that all accumulated-sampling PMFs generated for a given replica
+use the same WHAM reference position as the corresponding final 10-ns PMF.
+
+Required input files:
+
+    tpr_files.dat
+    pullf_files.dat
+    Data_Analysis_PMF/PMF_profile_XminYminAdjusted.xvg
+
+The tpr_files.dat and pullf_files.dat lists should contain only the
+successfully completed umbrella-sampling windows included in the final WHAM
+analysis.
+
+For each sampling interval, truncated copies of the umbrella pull-force files
+are generated without modifying the original simulation files. GROMACS WHAM
+is then used to reconstruct the corresponding PMF.
+
+Run with:
+
+    chmod +x block_convergence.sh
+    ./block_convergence.sh
+
+Output directory:
+
+    Block_Convergence/
+
+Principal outputs:
+
+    Block_Convergence/2ns/PMF_2ns.xvg
+    Block_Convergence/4ns/PMF_4ns.xvg
+    Block_Convergence/6ns/PMF_6ns.xvg
+    Block_Convergence/8ns/PMF_8ns.xvg
+    Block_Convergence/10ns/PMF_10ns.xvg
+    Block_Convergence/block_convergence_summary.dat
+
+The block_convergence_summary.dat file reports, for each accumulated sampling
+interval:
+
+- PMF minimum (kcal mol^-1)
+- PMF maximum (kcal mol^-1)
+- PMF free-energy rise (kcal mol^-1)
+
+For the associated study, the analysis was performed independently for all
+three SrtA-SMP103 enhanced-sampling replicas. The resulting 2-, 4-, 6-, 8-,
+and 10-ns/window PMFs were used to assess stabilization of the replicated
+energetic estimate with increasing accumulated sampling.
+
+Requirements:
+
+    GROMACS
+    Bash
+    awk
+    sed
+    grep
+
+The script does not modify or delete the original umbrella-sampling files.
+
+
 ### Umbrella-sampling analysis
 
-Replicated PMF profiles are averaged across independent calculations.
-WHAM bootstrap estimates are propagated to provide uncertainty associated with
-the mean PMF profile.
+Replicated PMF profiles are reconstructed independently across enhanced-
+sampling calculations and subsequently averaged across replicas.
+
+WHAM bootstrap estimates are propagated to quantify uncertainty associated
+with the averaged PMF profile.
+
+Accumulated-sampling convergence is evaluated independently for each replica
+by reconstructing PMFs using 2, 4, 6, 8, and 10 ns of production sampling
+from every successfully completed umbrella window.
+
+Replica-specific PMF-derived binding-direction free-energy estimates are
+reported using the convention:
+
+    dG_PMF = G_min - G_max
+
+whereas the corresponding positive magnitude represents the PMF free-energy
+rise along the sampled dissociation coordinate. These quantities describe the
+energetic separation along the defined one-dimensional reaction coordinate
+and should not be interpreted as absolute standard-state binding free
+energies.
 
 PMF values are reported in kcal mol^-1 and the reaction coordinate in nm.
 
